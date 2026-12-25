@@ -2,6 +2,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/Theme-provider";
 import "./globals.css";
 import { ThemeToggle } from "@/components/Theme-toggle";
+import Navbar from "./component/Navbar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -30,7 +31,7 @@ export default function RootLayout({ children }) {
           defaultTheme="system"
           enableSystem
           disableTransitionOnChange
-        >
+        ><Navbar />
           {children}
         </ThemeProvider>
         </body>
