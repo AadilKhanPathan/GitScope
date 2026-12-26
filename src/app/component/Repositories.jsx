@@ -35,7 +35,7 @@ export default function Repositories({ username }) {
   }, [username]);
 
   return (
-    <div className="z-20 w-full sm:min-w-6xl max-w-6xl rounded border border-white/10 bg-black p-6 md:p-10 text-white shadow-2xl">
+    <div className="z-20 w-full sm:min-w-6xl max-w-6xl rounded border border-white/10 bg-black p-6 md:p-10 text-white shadow-2xl mb-10 ">
       <h2>Top repositories</h2>
 
       <p className="text-white/50 mb-4">
@@ -52,9 +52,9 @@ export default function Repositories({ username }) {
       <tr>
         <th className="px-5 py-4">Repository</th>
         <th className="px-5 py-4">Language</th>
-        <th className="px-5 py-4">Stars</th>
-        <th className="px-5 py-4">Forks</th>
-        <th className="px-5 py-4">Watchers</th>
+        <th className="px-5 py-4">Stars/Forks</th>
+        <th className="px-5 py-4">created at</th>
+        <th className="px-5 py-4">last update</th>
       </tr>
     </thead>
 
@@ -83,15 +83,29 @@ export default function Repositories({ username }) {
           </td>
 
           <td className="px-5 py-4 text-sm text-white/70">
-            {repo.stargazers_count}
+            {repo.stargazers_count+ "/" + repo.forks_count}
           </td>
 
           <td className="px-5 py-4 text-sm text-white/70">
-            {repo.forks_count}
+             {new Date(repo.created_at).toLocaleDateString(
+    "en-US",
+    {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    }
+  )}
           </td>
 
           <td className="px-5 py-4 text-sm text-white/70">
-            {repo.watchers_count}
+          {new Date(repo.pushed_at).toLocaleDateString(
+    "en-US",
+    {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    }
+  )}
           </td>
         </tr>
       ))}
