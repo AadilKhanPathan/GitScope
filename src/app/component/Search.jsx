@@ -64,7 +64,7 @@ export default function Search() {
         {error && <p className="text-red-500">{error}</p>}
       </div>
       {userData && (
-        <div className="flex flex-col gap-4 text-foreground">
+        <div className="flex flex-col gap-4 text-foreground font-poppins">
           <ProfileCard userData={userData} />
           <Repositories username={username} />
         </div>
