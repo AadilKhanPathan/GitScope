@@ -23,12 +23,12 @@ export default function ProfileCard({ userData }) {
   );
  
   return (
-    <div className="z-20 w-full sm:min-w-6xl max-w-6xl rounded border border-white/10 bg-black p-6 md:p-10 text-white shadow-2xl">
+    <div className="z-20 w-full rounded border border-white/10 bg-black p-6 md:p-10 text-white shadow-2xl mt-10 my-3">
 
       {/* Profile Header */}
       <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
 
-        <div className="flex  gap-5">
+        <div className="flex gap-5">
           <Image
             src={userData.avatar_url}
             width={90}
