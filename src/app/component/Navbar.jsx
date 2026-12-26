@@ -12,7 +12,7 @@ export default function Navbar() {
 
         {/* Logo */}
         <Link href="/" className="text-2xl font-bold tracking-tight">
-          GitScope
+          GitScope <span className="text-green-500">•</span>
         </Link>
 
         {/* Navigation */}
