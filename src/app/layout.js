@@ -1,7 +1,6 @@
 import { Geist, Geist_Mono, Poppins } from "next/font/google";
 import { ThemeProvider } from "@/components/Theme-provider";
 import "./globals.css";
-import Navbar from "./component/Navbar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,10 +18,22 @@ const poppins = Poppins({
   subsets: ["latin"],
 });
 
-
 export const metadata = {
-  title: "GitScope",
-  description: "Github Profile Analyzer",
+  title: {
+    default: "GitScope - GitHub Profile Analyzer",
+    template: "%s | GitScope",
+  },
+
+  description:
+    "Analyze GitHub profiles, repositories, contributions, and developer activity with GitScope.",
+  keywords: [
+    "GitHub analyzer",
+    "GitHub profile analyzer",
+    "GitHub statistics",
+    "GitHub contributions",
+    "Github repositories analysis",
+  ],
+  metadataBase: new URL("https://gitscope.in"),
 };
 
 export default function RootLayout({ children }) {
@@ -32,14 +43,13 @@ export default function RootLayout({ children }) {
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${poppins.variable} h-full antialiased`}
     >
-      <body >
+      <body>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
           enableSystem
           disableTransitionOnChange
         >
-          <Navbar />
           {children}
         </ThemeProvider>
       </body>

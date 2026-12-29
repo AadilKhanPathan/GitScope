@@ -64,12 +64,7 @@ export default function ProfileCard({ userData }) {
 
       {/* Additional Info */}
       <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-gray-400">
-        {userData.location && (
-          <span className="flex items-center gap-2">
-            <MapPin size={15} />
-            {userData.location}
-          </span>
-        )}
+       
 
         {userData.blog && (
           <a
