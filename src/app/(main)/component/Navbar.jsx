@@ -4,8 +4,13 @@ import Link from "next/link";
 import { Menu, Search, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/Theme-toggle";
+import { auth } from "../../../../auth";
+import Image from "next/image";
 
-export default function Navbar() {
+export default async function Navbar() {
+
+  const session = await auth()
+
   return (
     <nav className="sticky top-0 z-50 w-full border-b border-border bg-background/90 backdrop-blur-md">
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-6">
@@ -34,13 +39,13 @@ export default function Navbar() {
         {/* Actions */}
         <div className="flex items-center gap-3">
          
-          
+          {session ? <div className="flex justify-center items-center gap-3 " ><img className="h-10 rounded border-1 border-foreground" src={session.user.image} alt="ProfilePic" /><h2>{session.user.name}</h2> </div> :  
           <Button asChild className="hidden  sm:flex gap-2 rounded-full px-5">
             <Link href="/login" className="flex gap-1 items-center">
               <UserRound className="h-4 w-4" />
               Login
             </Link>
-          </Button>
+          </Button>}
 
 
 
