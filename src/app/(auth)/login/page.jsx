@@ -1,6 +1,7 @@
 "use client"
 
 import { LoginForm } from "@/components/login-form"
+import Link from "next/link"
 import { GalleryVerticalEndIcon } from "lucide-react"
 
 export default function LoginPage() {
@@ -8,12 +9,12 @@ export default function LoginPage() {
     <div className="grid min-h-svh lg:grid-cols-2 p-10 font-poppins ">
       <div className="flex flex-col gap-4 p-6 md:p-10">
         <div className="flex justify-center gap-2 md:justify-start">
-          <a href="#" className="flex items-center gap-2 font-medium">
+          <Link href="/" className="flex items-center gap-2 font-medium">
             <div className="flex size-6 items-center justify-center ">
-              <img src={`favicon.ico`} alt="logo"  className="size-4" />
+              <img src={`favicon.ico`} alt="logo"  className="size-6 rounded " />
             </div>
             GitScope
-          </a>
+          </Link>
         </div>
         <div className="flex flex-1 items-center justify-center">
           <div className="w-full max-w-xs">
